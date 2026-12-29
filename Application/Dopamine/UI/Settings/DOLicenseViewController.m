@@ -93,6 +93,10 @@
             @"file": @"LICENSE_libgrabkernel2"
         },
         @{
+            @"name": @"Terminus",
+            @"file": @"LICENSE_Terminus"
+        },
+        @{
             @"name": @"ElleKit",
             @"file": @"LICENSE_ElleKit"
         },

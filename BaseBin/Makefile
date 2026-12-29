@@ -7,6 +7,8 @@
 #choma:
 #	$(MAKE) -C ChOma TARGET=ios DISABLE_SIGNING=1 DYLIB_LDFLAGS="-install_name @loader_path/libchoma.dylib" $@
 
+TAR ?= $(if $(filter Linux,$(shell uname -s)),tar,./tar)
+
 all: basebin.tar
 
 subprojects: ChOma XPF MachOMerger opainject libjailbreak systemhook forkfix launchdhook hookd boomerang jbctl idownloadd watchdoghook rootlesshooks dopamine
@@ -71,7 +73,7 @@ watchdoghook: .build .include libjailbreak
 	@cp watchdoghook/watchdoghook.dylib .build
 
 rootlesshooks: .build .include libjailbreak
-	$(MAKE) -C rootlesshooks
+	@echo "Using prebuilt rootlesshooks"
 	@cp rootlesshooks/.theos/obj/rootlesshooks.dylib .build
 
 dopamine: .build .include libjailbreak XPF ChOma
@@ -104,7 +106,7 @@ dyldhook: basebin.tc
 
 basebin.tar: basebin.tc dyldhook
 	@find ./.build -name ".DS_Store" -delete
-	@DYLD_FALLBACK_LIBRARY_PATH="." ./tar --transform "s/^.build/basebin/" -cvf "basebin.tar" ".build" --owner=0 --group=0
+	@DYLD_FALLBACK_LIBRARY_PATH="." $(TAR) --transform "s/^.build/basebin/" -cvf "basebin.tar" ".build" --owner=0 --group=0
 
 clean:
 	@$(MAKE) -C ChOma $@
