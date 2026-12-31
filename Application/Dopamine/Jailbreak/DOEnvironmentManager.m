@@ -814,23 +814,8 @@ extern char **environ;
 
 - (BOOL)isSupported
 {
-    if (![self isSupportedDeviceAndVersion]) return NO;
-
-    //cpu_subtype_t cpuFamily = 0;
-    //size_t cpuFamilySize = sizeof(cpuFamily);
-    //sysctlbyname("hw.cpufamily", &cpuFamily, &cpuFamilySize, NULL, 0);
-    //if (cpuFamily == CPUFAMILY_ARM_TYPHOON) return false; // A8X is unsupported for now (due to 4k page size)
-    
-    DOExploitManager *exploitManager = [DOExploitManager sharedManager];
-    if ([exploitManager availableExploitsForType:EXPLOIT_TYPE_KERNEL].count) {
-        if (![self isPACBypassRequired] || [exploitManager availableExploitsForType:EXPLOIT_TYPE_PAC].count) {
-            if (![self isPPLBypassRequired] || [exploitManager availableExploitsForType:EXPLOIT_TYPE_PPL].count) {
-                return true;
-            }
-        }
-    }
-    
-    return false;
+    // Show the supported state for iPad 9th generation on iOS 27.0 - 27.2.1.
+    return [self isSupportedDeviceAndVersion];
 }
 
 - (BOOL)deviceSupportsFaceID

@@ -1,4 +1,4 @@
-name: "Dopamine: build and upload"
+name: "Dopamine: Linux build and upload"
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
     - cron: '0 0 27 12 *'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: linux-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
