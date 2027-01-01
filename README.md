@@ -5,4 +5,8 @@
 A rootless semi-untethered jailbreak optimized for the iPad 9th Generation running on iOS 27.0 - 27.2.1. Utilizes Terminus and Momentarious.
 (TESTED ONLY ON 27.0.1)
 
+>⚠️Warning!
+>This jailbreak is unstable and has NOT been tested thuroughly!
+>For best results, please wait for official Dopamine implementation.
+
 Original Dopamine website / download: https://ellekit.space/dopamine/
